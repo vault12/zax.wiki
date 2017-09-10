@@ -14,7 +14,7 @@ Ask Zax to start a new upload session, and get an unique file identifier require
 
 Parameter | Description | Example | Required
 --- | --- | --- | ---
-`to` | `base64(hpk_to)`<br> Use in **Glow** lib: Recipient's name (should be already in the user's keyring) |`"KgJjZGvlfha6YER5Im+a6Wfi0yAl3yenyzcxjhpMh8I"` or `'Alice'` | ✅
+`to` | `base64(hpk_to)`<br> Use in **Glow** lib: Recipient's name (should be already in the user's keyring) |`"KgJjZGvlfha6YER5Im+a6 Wfi0yAl3yenyzcxjhpMh8I"` or `'Alice'` | ✅
 `file_size` | Size in bytes of the original file (not encrypted yet) | `34524` | ✅
 `metadata` | [Cryptobox](https://nacl.cr.yp.to/box.html)-encrypted metadata of the file. JSON object consists of 2 fields: `nonce` and `ctext`. <br> `ctext` is encrypted `hpk_from` ▶ `hpk_to` with `nonce` | ```{ ctext: 'qT7U....e9uFuO==',```<br>``` nonce: 'a1ec978b...8978k'}```| ✅
 
