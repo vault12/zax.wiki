@@ -1,1 +1,1 @@
-Welcome to the zax wiki!
+[Readme](https://github.com/vault12/zax/blob/master/README.md)
