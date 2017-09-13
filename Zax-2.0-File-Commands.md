@@ -41,10 +41,7 @@ Parameter | Value
 `storage_token` | This message's (`startFileUpload`) Zax token. It can be used with the standard Zax `messageStatus` and `delete` commands to check on that message's status in Zax storage until deleted by the recipient (with `delete`) or expiration. It represents a message with metadata _about_ the upcoming file, not the file itself. The **Glow** library `Mailbox.relay_msg_status(storage_token)` can be used to monitor the status of that message.
 
 ### Errors
-* HTTP Method Not Allowed:  The current relay does not support operations with files
-* One or more params in request body are missing or invalid
-* **Glow**: Guest not found in the keyring
-* No free space is available on the Zax relay
+Errors are communicated back via HTTP codes 400, 401 and 500. No error details are given to the client, relay owner can look into relay logs for specific and detail information about every error. Set log level to INFO to see every detail of relay operations in log. 400 and 401 errors generally indicate error in given parameters or operations. 500 errors indicate some failure of relay backend system (such as redis going offline) and might indicate relay should not be used in the near term. 
 
 ## `uploadFileChunk`
 
