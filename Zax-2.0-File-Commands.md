@@ -1,3 +1,5 @@
+Overall protocol of file exchange from Alice to Bob is outlined [here](https://github.com/vault12/zax/blob/master/README.md#file-exchange-cryptography)
+
 ## Available commands
 
 * [`startFileUpload`](#startfileupload)
