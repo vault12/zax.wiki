@@ -49,7 +49,7 @@ Errors are communicated back via HTTP codes 400, 401 and 500. No error details a
 
 Transfer the encrypted chunk of the file to the Zax relay.
 
-Once the client obtains an `uploadID` from the `startFileUpload` response, it should split the binary into chunks of the same size. The size of the last chunk may be less than all of others', if it's not evenly divisible. Then the client encrypts them with [NaCl Secretbox](https://nacl.cr.yp.to/secretbox.html) and sends the chunks sequentially to the server. The maximum size of an encoded chunk is determined by `maxChunkSize` which the relay declares in response to `startUpload`.
+Once the client obtains an `uploadID` from the `startFileUpload` response, it should split the binary into chunks of the same size. The size of the last chunk may be less than all of others', if it's not evenly divisible. Then the client encrypts them with [NaCl Secretbox](https://nacl.cr.yp.to/secretbox.html) and sends the chunks sequentially to the server. The maximum size of an encoded chunk is determined by `maxChunkSize` which the relay declares in response to `startFileUpload`.
 
 If a file is small enough to fit into a single chunk, it's just a particular case: only one request is needed to upload it. The `part` param should be equal `0`, and `total_parts` == `1`.
 
