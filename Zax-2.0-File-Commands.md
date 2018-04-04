@@ -124,7 +124,7 @@ Last line of `POST` | [Secretbox](https://nacl.cr.yp.to/secretbox.html) encoded 
 ### Errors
 * HTTP Method Not Allowed:  The current relay does not support operations with files
 * One or more params in the request body are missing or invalid
-* Unknown `fileID`
+* Unknown `uploadID`
 
 ## `deleteFile`
 
