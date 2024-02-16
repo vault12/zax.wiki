@@ -29,7 +29,7 @@ Install Redis on the server by following the Digital Ocean guide [How To Install
 
 * **Install Redis package**. Run `apt install redis-server`.
 * **Update Redis configuration**. Edit `/etc/redis/redis.conf` and set the `supervised` directive to `systemd`.
-* **Restart Redis service**. Run systemctl restart redis.service to apply the changes.
+* **Restart Redis service**. Run `systemctl restart redis.service` to apply the changes.
 
 ## 4. Install and configure Zax
 
@@ -39,7 +39,7 @@ Install Redis on the server by following the Digital Ocean guide [How To Install
 su - rails
 ```
 
-Clone the Zax repository, navigate into the directory and run the script to install dependencies:
+* Clone [Zax repository](https://github.com/vault12/zax), navigate into the directory and run the script to install dependencies:
 
 ```bash
 git clone https://github.com/vault12/zax.git
@@ -82,24 +82,24 @@ To configure DNS for your domain, log in to your domain registrar's website and 
 
 ## 6. Configure Nginx and secure it with Let's Encrypt
 
-* **Edit the Nginx configuration file**. In `/etc/nginx/sites-available/rails`), replace `server_name _` with the correct host name (e.g. `server_name zax.example.com`).
+* **Edit the Nginx configuration file**. In `/etc/nginx/sites-available/rails`), replace `server_name _;` with the correct host name (e.g. `server_name zax.example.com;`).
 
 * **Secure Nginx with Let's Encrypt**. Follow the instructions in the Digital Ocean tutorial [How To Secure Nginx with Let's Encrypt on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04) to obtain and install SSL/TLS certificates for your domain. Here are the summarized steps:
 
-* Allow 'Nginx Full' through the firewall and delete the rule for 'Nginx HTTP':
+1. Allow `Nginx Full` through the firewall and delete the rule for `Nginx HTTP`:
 
 ```bash
 ufw allow 'Nginx Full'
 ufw delete allow 'Nginx HTTP'
 ```
 
-* Obtain SSL certificate using Certbot with Nginx plugin:
+2. Obtain SSL certificate using Certbot with Nginx plugin:
 
 ```bash
 certbot --nginx -d zax.example.com
 ```
 
-* Reload the systemd daemon and restart the Rails service to apply the changes:
+* **Reload the systemd daemon and restart the Rails service** to apply the changes:
 
 ```bash
 systemctl daemon-reload
