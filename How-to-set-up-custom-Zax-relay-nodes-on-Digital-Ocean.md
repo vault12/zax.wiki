@@ -1,5 +1,3 @@
-# How to set up custom Zax relay nodes on Digital Ocean
-
 ## 1. Start a new droplet with the pre-installed Ruby
 
 * Navigate to the Digital Ocean dashboard and choose the appropriate project from the left menu.
@@ -27,7 +25,7 @@ Replace `your_droplet_ip` with the actual IP address of your newly created dropl
 
 ## 3. Install Redis
 
-Install Redis on the server by following this [Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04). Here are the summarized steps:
+Install Redis on the server by following the Digital Ocean guide [How To Install and Secure Redis on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-redis-on-ubuntu-20-04). Here are the summarized steps:
 
 * **Install Redis package**. Run `apt install redis-server`.
 * **Update Redis configuration**. Edit `/etc/redis/redis.conf` and set the `supervised` directive to `systemd`.
@@ -41,9 +39,11 @@ Install Redis on the server by following this [Digital Ocean guide](https://www.
 su - rails
 ```
 
-* Clone the Zax repository, navigate into the directory and run the script to install dependencies:
+Clone the Zax repository, navigate into the directory and run the script to install dependencies:
 
 ```bash
+git clone https://github.com/vault12/zax.git
+cd zax
 ./install_dependencies.sh
 ```
 
@@ -57,8 +57,55 @@ config.hosts << "zax.example.com" # use your host name
 
 * Enable Zax Dashboard to serve as frontend (optional)
 
-If you want to access Zax Dashboard for a convenient UI, comment out line 60 in the production configuration file (`config/environments/production.rb`). This will let Ruby server serve files from `public/` directory:
+If you want to access [Zax Dashboard](https://github.com/vault12/zax-dashboard) for a convenient UI, comment out line 60 in the production configuration file (`config/environments/production.rb`). This will let Ruby server serve files from `public/` directory:
 
 ```ruby
 # config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
 ```
+
+* Exit from the **rails** user session by entering `exit`.
+
+## 4. Modify Rails service to serve Zax
+
+* Open `/etc/systemd/system/rails.service` and update the `WorkingDirectory` and `ExecStart` directives as follows:
+
+```bash
+WorkingDirectory=/home/rails/zax/
+ExecStart=/bin/bash -lc 'rails s --binding=localhost --environment production'
+```
+
+Save the changes and exit the editor.
+
+## 5. Add a DNS record for your domain with your registrar
+
+To configure DNS for your domain, log in to your domain registrar's website and access the DNS management section. Add an A record by specifying your domain name and your droplet's IP address. Save the changes and wait for DNS propagation, which may take some time.
+
+## 6. Configure Nginx and secure it with Let's Encrypt
+
+* **Edit the Nginx configuration file**. In `/etc/nginx/sites-available/rails`), replace `server_name _` with the correct host name (e.g. `server_name zax.example.com`).
+
+* **Secure Nginx with Let's Encrypt**. Follow the instructions in the Digital Ocean tutorial [How To Secure Nginx with Let's Encrypt on Ubuntu 20.04](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04) to obtain and install SSL/TLS certificates for your domain. Here are the summarized steps:
+
+* Allow 'Nginx Full' through the firewall and delete the rule for 'Nginx HTTP':
+
+```bash
+ufw allow 'Nginx Full'
+ufw delete allow 'Nginx HTTP'
+```
+
+* Obtain SSL certificate using Certbot with Nginx plugin:
+
+```bash
+certbot --nginx -d zax.example.com
+```
+
+* Reload the systemd daemon and restart the Rails service to apply the changes:
+
+```bash
+systemctl daemon-reload
+systemctl restart rails.service
+```
+
+## 7. Verify the installation
+
+Open https://zax.example.com in your browser to ensure Zax Dashboard is served over HTTPS.
