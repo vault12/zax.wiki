@@ -99,7 +99,7 @@ ufw delete allow 'Nginx HTTP'
 certbot --nginx -d zax.example.com
 ```
 
-* **Reload the systemd daemon and restart the Rails service** to apply the changes:
+3. Reload the systemd daemon and restart the Rails service to apply the changes:
 
 ```bash
 systemctl daemon-reload
