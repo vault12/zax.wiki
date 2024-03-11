@@ -57,10 +57,10 @@ config.hosts << "zax.example.com" # use your host name
 
 * Disable Zax Dashboard to serve as frontend (optional)
 
-If you want to disable access to the [Zax Dashboard](https://github.com/vault12/zax-dashboard) which provides a convenient UI, comment out line 64 in the [production configuration file](https://github.com/vault12/zax/blob/main/config/environments/production.rb#64) (`config/environments/production.rb`). This will disallow Ruby server to serve files from `public/` directory:
+If you want to disable access to the [Zax Dashboard](https://github.com/vault12/zax-dashboard) which provides a convenient UI, set the `public_file_server` variable on line 64 in the [production configuration file](https://github.com/vault12/zax/blob/main/config/environments/production.rb#L64) (`config/environments/production.rb`) to `false`. This action will prevent the Ruby server from serving files from the `public/` directory.
 
 ```ruby
-# config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
+config.public_file_server.enabled = false
 ```
 
 * Exit from the **rails** user session by entering `exit`.
