@@ -49,7 +49,7 @@ cd zax
 
 * Whitelist your hostname for production use
 
-By default, Rails 6 applications reject all requests that are not made to the configured host. So you need to modify the production configuration file `config/environments/production.rb` and add the following line to allow access to the app from your host:
+By default, Rails 6 applications reject all requests that are not made to the configured host. So you need to modify the production configuration file `config/environments/production.rb`, uncomment the following line and insert your own URL to allow access to the app from your host:
 
 ```ruby
 config.hosts << "zax.example.com" # use your host name
@@ -57,7 +57,7 @@ config.hosts << "zax.example.com" # use your host name
 
 * Enable Zax Dashboard to serve as frontend (optional)
 
-If you want to access [Zax Dashboard](https://github.com/vault12/zax-dashboard) for a convenient UI, comment out line 60 in the production configuration file (`config/environments/production.rb`). This will let Ruby server serve files from `public/` directory:
+If you want to disable access to the [Zax Dashboard](https://github.com/vault12/zax-dashboard) which provides a convenient UI, comment out line 60 in the production configuration file (`config/environments/production.rb#L64`). This will disallow Ruby server to serve files from `public/` directory:
 
 ```ruby
 # config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
