@@ -49,7 +49,7 @@ cd zax
 
 * Whitelist your hostname for production use
 
-By default, Rails 6 applications reject all requests that are not made to the configured host. So you need to uncomment and modify line 6 in the [production configuration file](https://github.com/vault12/zax/blob/main/config/environments/production.rb#L6) `config/environments/production.rb`, uncomment the following line and insert your own URL to allow access to the app from your host:
+By default, Rails 6 applications reject all requests that are not made to the configured host. So you need to uncomment and modify line 11 in the [production configuration file](https://github.com/vault12/zax/blob/main/config/environments/production.rb#L11) `config/environments/production.rb`, uncomment the following line and insert your own URL to allow access to the app from your host:
 
 ```ruby
 config.hosts << "zax.example.com" # use your host name
