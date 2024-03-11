@@ -55,9 +55,9 @@ By default, Rails 6 applications reject all requests that are not made to the co
 config.hosts << "zax.example.com" # use your host name
 ```
 
-* Enable Zax Dashboard to serve as frontend (optional)
+* Disable Zax Dashboard to serve as frontend (optional)
 
-If you want to disable access to the [Zax Dashboard](https://github.com/vault12/zax-dashboard) which provides a convenient UI, comment out line 60 in the production configuration file (`config/environments/production.rb#L64`). This will disallow Ruby server to serve files from `public/` directory:
+If you want to disable access to the [Zax Dashboard](https://github.com/vault12/zax-dashboard) which provides a convenient UI, comment out line 64 in the [production configuration file](https://github.com/vault12/zax/blob/main/config/environments/production.rb#64) (`config/environments/production.rb`). This will disallow Ruby server to serve files from `public/` directory:
 
 ```ruby
 # config.public_file_server.enabled = ENV["RAILS_SERVE_STATIC_FILES"].present?
